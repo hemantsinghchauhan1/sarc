@@ -197,3 +197,56 @@ lightbox.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowRight') displayPhoto(currentPhoto + 1);
 });
 onHorizontalSwipe(lightboxImage, (step) => displayPhoto(currentPhoto + step));
+
+const editor = document.querySelector('.draft-editor');
+const contributionForm = document.querySelector('#contribution-form');
+const draftResult = contributionForm.querySelector('.draft-result');
+const draftStatus = contributionForm.querySelector('.draft-status');
+const draftEmail = document.querySelector('#draft-email');
+const manualDraft = contributionForm.querySelector('.draft-manual');
+const manualText = manualDraft.querySelector('textarea');
+const sarcEmail = 'outreachstudentalumnirelations@gmail.com';
+const maxEmailLinkLength = 1800;
+
+document.querySelector('.story-actions a[href="#contribute"]').addEventListener('click', () => {
+  editor.open = true;
+});
+
+contributionForm.addEventListener('input', (event) => {
+  event.target.setCustomValidity('');
+  draftResult.hidden = true;
+});
+
+contributionForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const { type, title, body } = contributionForm.elements;
+  title.setCustomValidity(title.value.trim() ? '' : 'Enter a title.');
+  body.setCustomValidity(body.value.trim() ? '' : 'Write a draft before preparing the email.');
+  if (!contributionForm.reportValidity()) return;
+
+  const subject = type.value + ' · ' + title.value.trim();
+  const emailLink = 'mailto:' + sarcEmail + '?subject=' + encodeURIComponent(subject);
+  manualText.value = body.value.trim();
+  const fullLink = emailLink + '&body=' + encodeURIComponent(manualText.value.replace(/\n/g, '\r\n'));
+  const needsCopy = fullLink.length > maxEmailLinkLength;
+  draftEmail.href = needsCopy ? emailLink : fullLink;
+  draftStatus.textContent = needsCopy
+    ? 'Copy the draft, then open your email app and paste it into the message.'
+    : 'Your email draft is ready to open and send.';
+  manualDraft.hidden = true;
+  draftResult.hidden = false;
+});
+
+document.querySelector('#copy-draft').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(manualText.value);
+    draftStatus.textContent = 'Draft copied. You can paste it into your email.';
+  } catch {
+    manualDraft.hidden = false;
+    manualText.select();
+    draftStatus.textContent = 'Select and copy the draft below.';
+  }
+});
+
+contributionForm.hidden = false;
+if (window.location.hash === '#contribute') editor.open = true;

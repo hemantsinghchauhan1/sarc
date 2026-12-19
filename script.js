@@ -52,70 +52,9 @@ function onHorizontalSwipe(element, move) {
   element.addEventListener('touchcancel', () => { start = undefined; });
 }
 
-const heroPhotos = [
-  { file: 'campus.webp', title: 'The campus at dusk', label: 'NIT Agartala, Tripura', alt: 'NIT Agartala campus under an orange evening sky', position: 'center 52%' },
-  { file: 'alumeet4.webp', title: 'Alumni back on campus', label: 'Alumni Meet', alt: 'Alumni gathered outside Vivekananda Auditorium', position: 'center' },
-  { file: 'moksha7.webp', title: 'A night at Moksha', label: 'Campus festival', alt: 'Dancers on a brightly lit runway at Moksha IX', position: 'center' },
-  { file: 'campus-aerial.jpg', title: 'NIT Agartala from above', label: 'Campus views', alt: 'An aerial view of NIT Agartala’s academic buildings and green grounds', position: 'center' },
-];
-const heroImage = document.querySelector('.hero-image');
-const heroAutoplay = document.querySelector('.hero-autoplay');
-const heroTitle = document.querySelector('#hero-photo-title');
-const heroLabel = document.querySelector('#hero-photo-label');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const heroDelay = 5000;
-let heroPhotoIndex = 0;
-let heroTimer;
-let heroPaused = false;
-
-function syncHeroPlayback() {
-  clearTimeout(heroTimer);
-  heroTimer = undefined;
-  heroAutoplay.hidden = reducedMotion.matches;
-  if (heroPaused || reducedMotion.matches || document.hidden) return;
-  heroTimer = setTimeout(advanceHero, heroDelay);
+if (window.location.hash === '#photo-credits') {
+  document.querySelector('#photo-credits').open = true;
 }
-
-async function advanceHero() {
-  const scheduledTimer = heroTimer;
-  const nextIndex = (heroPhotoIndex + 1) % heroPhotos.length;
-  const photo = heroPhotos[nextIndex];
-  const nextImage = new Image();
-  nextImage.src = 'assets/' + photo.file;
-
-  try {
-    await nextImage.decode();
-  } catch {
-    if (heroTimer === scheduledTimer) {
-      heroPhotoIndex = nextIndex;
-      syncHeroPlayback();
-    }
-    return;
-  }
-  if (heroTimer !== scheduledTimer) return;
-
-  heroPhotoIndex = nextIndex;
-  heroImage.src = nextImage.src;
-  heroImage.alt = photo.alt;
-  heroImage.style.objectPosition = photo.position;
-  heroLabel.textContent = photo.label;
-  heroTitle.textContent = photo.title;
-  heroImage.animate([{ opacity: .44 }, { opacity: 1 }], { duration: 440, easing: 'ease-out' });
-  syncHeroPlayback();
-}
-
-heroAutoplay.addEventListener('click', () => {
-  heroPaused = !heroPaused;
-  heroAutoplay.textContent = heroPaused ? 'Play featured photos' : 'Pause featured photos';
-  syncHeroPlayback();
-});
-document.addEventListener('visibilitychange', syncHeroPlayback);
-reducedMotion.addEventListener('change', syncHeroPlayback);
-syncHeroPlayback();
-
-const credits = document.querySelector('#photo-credits');
-document.querySelector('.about-photo a').addEventListener('click', () => { credits.open = true; });
-if (window.location.hash === '#photo-credits') credits.open = true;
 
 const albums = {
   alumni: [

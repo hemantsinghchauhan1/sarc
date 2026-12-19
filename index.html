@@ -27,7 +27,6 @@
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-6 6m-4 10H4v-6m0 6 6-6"/></symbol>
     <symbol id="instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
     <symbol id="linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6m0-10h.01M12 17v-6m0 2c1-3 5-3 5 1v3"/></symbol>
@@ -50,7 +49,7 @@
         <a href="#stories">Stories</a>
         <a class="mobile-cta" href="#connect">Get in touch</a>
       </nav>
-      <a class="button button-solid header-cta" href="#connect">Get in touch <svg class="icon"><use href="#arrow-up-right"/></svg></a>
+      <a class="button button-outline header-cta" href="#connect">Get in touch <svg class="icon"><use href="#arrow-up-right"/></svg></a>
     </div>
   </header>
 
@@ -60,35 +59,30 @@
         <p class="eyebrow"><span class="dot"></span> STUDENT ALUMNI RELATIONS CELL</p>
         <h1 id="hero-title">
           <span>The campus</span>
-          <span>is only the</span>
+          <span class="hero-line">is only the <img src="assets/alumeet4.webp" alt="" width="108" height="51"></span>
           <em>beginning.</em>
         </h1>
         <p class="hero-description">A home for the people and stories of NIT Agartala. Meet fellow alumni, find a mentor, and stay part of campus life.</p>
-        <a class="button button-light" href="#initiatives">Explore our initiatives <svg class="icon"><use href="#arrow-up-right"/></svg></a>
+        <a class="button button-solid" href="#initiatives">Explore our initiatives <svg class="icon"><use href="#arrow-up-right"/></svg></a>
       </div>
       <figure class="hero-figure">
         <img class="hero-image" src="assets/campus.webp" alt="NIT Agartala campus under an orange evening sky" width="2500" height="3333" fetchpriority="high">
         <figcaption>
-          <div class="hero-caption">
-            <span><svg class="icon"><use href="#location"/></svg> <span id="hero-photo-label">NIT AGARTALA, TRIPURA</span></span>
-            <strong id="hero-photo-title">The campus at dusk</strong>
-          </div>
-          <button class="button button-light hero-autoplay" type="button" hidden>Pause featured photos</button>
+          <span><svg class="icon"><use href="#location"/></svg> NIT AGARTALA, TRIPURA</span>
+          <span>THE CAMPUS AT DUSK</span>
         </figcaption>
       </figure>
     </section>
 
     <section class="about wrap" id="about" aria-labelledby="about-title">
-      <div class="about-copy">
+      <div>
         <p class="eyebrow"><span class="dot"></span> ABOUT SARC</p>
         <h2 id="about-title">Connected <em>for life.</em></h2>
-        <p>We bring together current students and generations of NIT Agartala alumni through mentorship, career conversations, and reunions. It’s how we pass on what we’ve learned and keep our ties to the institute.</p>
-        <a class="text-link" href="#gallery" data-show-album="campus">Explore campus photos <svg class="icon"><use href="#arrow-up-right"/></svg></a>
       </div>
-      <figure class="about-photo">
-        <img src="assets/campus-aerial.jpg" alt="An aerial view of NIT Agartala’s academic buildings and green grounds" width="903" height="609" loading="lazy">
-        <figcaption>NIT Agartala from above · <a href="#photo-credits">Photo credit</a></figcaption>
-      </figure>
+      <div class="about-copy">
+        <p>We bring together current students and generations of NIT Agartala alumni through mentorship, career conversations, and reunions. It’s how we pass on what we’ve learned and keep our ties to the institute.</p>
+        <a class="text-link" href="#connect">Contact SARC <svg class="icon"><use href="#arrow-up-right"/></svg></a>
+      </div>
     </section>
 
     <section class="initiatives section-band" id="initiatives" aria-labelledby="initiatives-title">
@@ -97,42 +91,23 @@
           <p class="eyebrow"><span class="dot"></span> OUR INITIATIVES</p>
           <h2 id="initiatives-title">Find your <em>place.</em></h2>
           <p class="section-copy">Come back to campus, share what you know, or learn from someone who started where you are.</p>
-          <img class="initiatives-photo" src="assets/alumeet5.webp" alt="Students and alumni attending a session at NIT Agartala" loading="lazy">
         </div>
         <div class="initiative-list">
-          <details class="initiative" name="initiative" open>
-            <summary>
-              <span class="initiative-icon"><svg class="icon"><use href="#people"/></svg></span>
-              <strong>Mentorship</strong>
-              <svg class="icon initiative-arrow"><use href="#plus"/></svg>
-            </summary>
-            <div class="initiative-body">
-              <p>Ask an alumnus about career paths, applying for internships, or choosing a field. Alumni can volunteer to guide a student.</p>
-              <a class="text-link" href="mailto:outreachstudentalumnirelations@gmail.com?subject=SARC%20mentorship">Ask about mentorship <svg class="icon"><use href="#arrow-up-right"/></svg></a>
-            </div>
-          </details>
-          <details class="initiative" name="initiative">
-            <summary>
-              <span class="initiative-icon"><svg class="icon"><use href="#calendar"/></svg></span>
-              <strong>Alumni meets</strong>
-              <svg class="icon initiative-arrow"><use href="#plus"/></svg>
-            </summary>
-            <div class="initiative-body">
-              <p>Catch up with batchmates, share campus memories, and meet the students carrying on those traditions today.</p>
-              <a class="text-link" href="#events">See event updates <svg class="icon"><use href="#arrow-up-right"/></svg></a>
-            </div>
-          </details>
-          <details class="initiative" name="initiative">
-            <summary>
-              <span class="initiative-icon"><svg class="icon"><use href="#book"/></svg></span>
-              <strong>Career conversations</strong>
-              <svg class="icon initiative-arrow"><use href="#plus"/></svg>
-            </summary>
-            <div class="initiative-body">
-              <p>Tell students how your career took shape and what you learned after graduation. SARC can help arrange an alumni speaker session.</p>
-              <a class="text-link" href="mailto:outreachstudentalumnirelations@gmail.com?subject=SARC%20alumni%20speaker%20session">Propose a speaker session <svg class="icon"><use href="#arrow-up-right"/></svg></a>
-            </div>
-          </details>
+          <a class="initiative" href="mailto:outreachstudentalumnirelations@gmail.com?subject=SARC%20mentorship">
+            <span class="initiative-icon"><svg class="icon"><use href="#people"/></svg></span>
+            <span><strong>Mentorship</strong><small>Find an alumni mentor or volunteer to guide a student.</small></span>
+            <svg class="icon initiative-arrow"><use href="#arrow-up-right"/></svg>
+          </a>
+          <a class="initiative" href="#events">
+            <span class="initiative-icon"><svg class="icon"><use href="#calendar"/></svg></span>
+            <span><strong>Alumni meets</strong><small>Catch up with batchmates and meet today’s students.</small></span>
+            <svg class="icon initiative-arrow"><use href="#arrow-up-right"/></svg>
+          </a>
+          <a class="initiative" href="mailto:outreachstudentalumnirelations@gmail.com?subject=SARC%20alumni%20speaker%20session">
+            <span class="initiative-icon"><svg class="icon"><use href="#book"/></svg></span>
+            <span><strong>Career conversations</strong><small>Share your professional journey at an alumni speaker session.</small></span>
+            <svg class="icon initiative-arrow"><use href="#arrow-up-right"/></svg>
+          </a>
         </div>
       </div>
     </section>
